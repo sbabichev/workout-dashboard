@@ -1,8 +1,13 @@
 export const en = {
   header: {
+    brandSubtitle: 'FULLLIFE · COMMAND CENTER',
     title: 'GymUp Analytics',
     version: 'Dashboard v1.0',
     sessions: '{count} sessions',
+    theme: {
+      light: 'Light',
+      dark: 'Dark'
+    },
     tabs: {
       latest: 'Latest',
       '7d': '7 Days',

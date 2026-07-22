@@ -1,8 +1,13 @@
 export const ru = {
   header: {
+    brandSubtitle: 'FULLLIFE · КОМАНДНЫЙ ЦЕНТР',
     title: 'GymUp Analytics',
     version: 'Дашборд v1.0',
     sessions: '{count} сессий',
+    theme: {
+      light: 'Светлая',
+      dark: 'Тёмная'
+    },
     tabs: {
       latest: 'Последняя',
       '7d': '7 дней',

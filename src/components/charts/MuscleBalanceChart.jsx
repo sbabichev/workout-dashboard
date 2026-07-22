@@ -8,13 +8,13 @@ export default function MuscleBalanceChart({ muscleSplit }) {
   if (!muscleSplit) return null
 
   const muscleMeta = {
-    chest: { color: 'bg-cyan-500', barColor: '#06B6D4' },
-    back: { color: 'bg-blue-500', barColor: '#3B82F6' },
-    shoulders: { color: 'bg-purple-500', barColor: '#8B5CF6' },
-    biceps: { color: 'bg-emerald-500', barColor: '#10B981' },
-    triceps: { color: 'bg-amber-500', barColor: '#F59E0B' },
-    legs: { color: 'bg-rose-500', barColor: '#F43F5E' },
-    core: { color: 'bg-gray-400', barColor: '#9CA3AF' }
+    chest: { color: 'bg-amber-500' },
+    back: { color: 'bg-blue-600' },
+    shoulders: { color: 'bg-purple-500' },
+    biceps: { color: 'bg-cyan-500' },
+    triceps: { color: 'bg-orange-500' },
+    legs: { color: 'bg-emerald-500' },
+    core: { color: 'bg-rose-500' }
   }
 
   // Convert split into sorted list
@@ -30,21 +30,21 @@ export default function MuscleBalanceChart({ muscleSplit }) {
   const isImbalanced = chestPct > 35 && backPct < 20
 
   return (
-    <div className="glass-panel p-5 rounded-2xl mb-6">
+    <div className="glass-panel p-5 rounded-2xl mb-6 transition-colors">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <PieChart className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider">{t('charts.muscleBalance.title')}</h3>
+          <PieChart className="w-5 h-5 text-blue-600 dark:text-cyan-400" />
+          <h3 className="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">{t('charts.muscleBalance.title')}</h3>
         </div>
         {isImbalanced && (
-          <span className="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 font-medium">
             <ShieldAlert className="w-3.5 h-3.5" /> {t('charts.muscleBalance.imbalanceAlert')}
           </span>
         )}
       </div>
 
       {/* Multi-segmented Progress Bar */}
-      <div className="w-full h-4 rounded-xl bg-gray-900 overflow-hidden flex mb-4 border border-gray-800">
+      <div className="w-full h-4 rounded-xl bg-slate-100 dark:bg-gray-900 overflow-hidden flex mb-4 border border-slate-200 dark:border-gray-800">
         {items.map(item => item.pct > 0 && (
           <div
             key={item.key}
@@ -58,12 +58,12 @@ export default function MuscleBalanceChart({ muscleSplit }) {
       {/* Legend list */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">
         {items.map(item => (
-          <div key={item.key} className="flex items-center justify-between p-2 rounded-xl bg-gray-900/60 border border-gray-800/80">
+          <div key={item.key} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-gray-900/60 border border-slate-200/80 dark:border-gray-800/80">
             <div className="flex items-center gap-2">
               <div className={`w-2.5 h-2.5 rounded-full ${item.color}`} />
-              <span className="font-medium text-gray-300">{item.label}</span>
+              <span className="font-semibold text-slate-700 dark:text-gray-300">{item.label}</span>
             </div>
-            <span className="font-bold text-white">{item.pct}%</span>
+            <span className="font-extrabold text-slate-900 dark:text-white">{item.pct}%</span>
           </div>
         ))}
       </div>

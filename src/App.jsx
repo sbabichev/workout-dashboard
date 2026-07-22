@@ -11,6 +11,7 @@ import SessionTable from './components/sessions/SessionTable.jsx'
 import QualityPanel from './components/quality/QualityPanel.jsx'
 import ExerciseDetailModal from './components/exercise/ExerciseDetailModal.jsx'
 import { LanguageProvider } from './context/LanguageContext.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 
 // Import precalculated dataset
 import dataset from './data/workouts.json'
@@ -50,8 +51,9 @@ export default function App() {
   })
 
   return (
-    <LanguageProvider>
-      <div className="min-h-screen bg-[#0B0F19] text-gray-100 pb-16">
+    <ThemeProvider>
+      <LanguageProvider>
+        <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B0F19] text-slate-800 dark:text-gray-100 transition-colors duration-300 pb-16">
         {/* Top Navigation & App Header */}
         <Header
           meta={meta}
@@ -123,5 +125,6 @@ export default function App() {
         )}
       </div>
     </LanguageProvider>
+  </ThemeProvider>
   )
 }
